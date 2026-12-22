@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#195640">
+<g transform="rotate(-12 24 24)">
+<ellipse cx="17" cy="9" rx="5.2" ry="7.4" transform="rotate(-9 17 9)"/>
+<ellipse cx="31" cy="9" rx="5.2" ry="7.4" transform="rotate(9 31 9)"/>
+<ellipse cx="6.6" cy="21" rx="5" ry="7" transform="rotate(-24 6.6 21)"/>
+<ellipse cx="41.4" cy="21" rx="5" ry="7" transform="rotate(24 41.4 21)"/>
+<path fill-rule="evenodd" d="M24 19C15 19 5 33 7 40C10 49 19 43 24 43S38 49 41 40C43 33 33 19 24 19M24 30C19 24 12 32 24 39C36 32 29 24 24 30"/>
+</g></svg>
