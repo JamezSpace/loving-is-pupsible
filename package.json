@@ -1,0 +1,11 @@
+{
+  "name": "loving-is-pupsible",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "start": "pnpm --dir web start",
+    "build": "pnpm --dir web build",
+    "test": "pnpm --dir web test",
+    "e2e": "pnpm --dir web e2e"
+  }
+}

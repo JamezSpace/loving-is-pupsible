@@ -1,0 +1,10 @@
+{
+  "compilerOptions":{
+    "strict":true,"noImplicitReturns":true,"noFallthroughCasesInSwitch":true,
+    "target":"ES2022","module":"preserve","isolatedModules":true,
+    "experimentalDecorators":true,"skipLibCheck":true,"types":[],
+    "lib":["ES2022","dom","dom.iterable"]
+  },
+  "angularCompilerOptions":{"strictTemplates":true,"strictInjectionParameters":true},
+  "include":["src/**/*.ts"]
+}
