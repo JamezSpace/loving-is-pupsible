@@ -13,6 +13,10 @@ export const routes:Routes=[
   ...['sign-in','register','reset'].map(path=>({path:'auth/'+path,title:'Account · Loving is Pupsible',loadComponent:()=>import('./features/auth').then(m=>m.Auth)})),
   {path:'onboarding',title:'Owner details',canActivate:[signedIn],loadComponent:account},
   {path:'settings',title:'Settings',canActivate:member,loadComponent:account},
+  {path:'discover',title:'Discover dogs',loadComponent:()=>import('./features/discovery').then(m=>m.Discovery)},
+  {path:'my-dogs',title:'My dogs',canActivate:member,loadComponent:()=>import('./features/discovery').then(m=>m.MyDogs)},
+  ...['my-dogs/new','my-dogs/:id/edit'].map(path=>({path,title:'Dog details',canActivate:member,loadComponent:()=>import('./features/dog-form').then(m=>m.DogForm)})),
+  {path:'dogs/:id',title:'Dog profile',loadComponent:()=>import('./features/profile').then(m=>m.Profile)},
   ...['help','terms','privacy','forbidden'].map(path=>({path,title:path[0].toUpperCase()+path.slice(1)+' · Loving is Pupsible',loadComponent:info})),
   {path:'**',title:'Page not found',loadComponent:info}
 ];
