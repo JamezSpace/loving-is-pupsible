@@ -1,1 +1,5 @@
-{"buildCommand":"pnpm build","outputDirectory":"web/dist/web/browser","rewrites":[{"source":"/(.*)","destination":"/index.html"}]}
+{
+  "buildCommand": "pnpm build",
+  "outputDirectory": "web/dist/web/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
