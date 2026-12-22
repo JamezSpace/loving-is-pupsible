@@ -18,7 +18,7 @@ import {Safety} from '../shared/safety';
 @for(c of list(tab());track c.id){
   @let dog=s.other(c);
   <a class="item" [routerLink]="[messages?'/messages':'/connections',c.id]">
-    <img class="thumb" [src]="dog.photos[0]" alt="">
+    <img class="thumb" [src]="dog.photos[0]||'/paw.svg'" alt="">
     <div>
       <strong>{{s.owner(dog.owner).name}} · {{dog.name}}</strong>
       <div class="muted small">{{summary(c).slice(0,90)}}</div>
@@ -81,7 +81,7 @@ export class Inbox {
         }@empty{<span>Say hello to {{s.owner(other.owner).name}}.</span>}
       </div>
       @if(c.status==='Accepted'&&!s.owner(other.owner).suspended){
-        <form class="composer" (ngSubmit)="send(c,log)">
+        <form class="composer" (submit)="$event.preventDefault();send(c,log)">
           <label>Message<textarea rows="1" [formControl]="body" maxlength="1000" placeholder="Write a message…"></textarea></label>
           <button class="btn primary" [disabled]="!body.value.trim()">Send</button>
         </form>

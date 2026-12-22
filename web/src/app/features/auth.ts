@@ -99,7 +99,7 @@ export class Auth {
       <span>Other owners can see your display name and your published dogs’ cities. Email addresses stay off profiles.</span>
       <a routerLink="/privacy">Privacy notice</a>
       <h3>Blocked owners</h3>
-      @for(id of s.user()!.blocked;track id){
+      @for(id of s.user()?.blocked ?? [];track id){
         <div class="between">{{s.owner(id).name}}<button class="btn" (click)="unblock(id)">Unblock</button></div>
       }@empty{<span>No blocked owners.</span>}
       <small>Unblocking won’t reopen closed conversations.</small>

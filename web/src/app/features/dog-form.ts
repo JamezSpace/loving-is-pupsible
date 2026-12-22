@@ -46,7 +46,7 @@ async function compress(file:File) {
       <label>Birth date<input type="date" formControlName="birth" [max]="today"></label>
       <label class="full"><input type="checkbox" formControlName="estimated">This birth date is an estimate.</label>
       <label>City and state<select formControlName="city">@for(l of places;track l.city){<option [value]="l.city">{{l.city}}, {{l.state}}</option>}</select></label>
-      <label>Breeding availability<select formControlName="availability">@for(a of options;track a){<option>{{a}}</option>}</select></label>
+      <label>Breeding availability<select formControlName="availability">@for(a of options;track a){<option [value]="a">{{a}}</option>}</select></label>
     </div>
     <label><input type="checkbox" formControlName="mature">I confirm my dog has reached adult maturity.</label>
     <small>Requests require declared maturity, an age of at least 18 months in this demo and open availability. Consult a vet for individual guidance.</small>

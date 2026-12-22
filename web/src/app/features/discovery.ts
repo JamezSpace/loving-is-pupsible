@@ -19,7 +19,7 @@ import {DogCard} from '../shared/card';
         @for(l of places;track l.city){<option [value]="l.city">{{l.city}}, {{l.state}}</option>}
       </select></label>
       <label>Breed<select formControlName="breed"><option value="">All breeds</option>
-        @for(b of catalogue();track b){<option>{{b}}</option>}
+        @for(b of catalogue();track b){<option [value]="b">{{b}}</option>}
       </select></label>
       <label>Sex<select formControlName="sex"><option value="">Any sex</option><option>Female</option><option>Male</option></select></label>
     </div>
@@ -28,7 +28,7 @@ import {DogCard} from '../shared/card';
         <label>Minimum age (years)<input formControlName="min" type="number" min="0"></label>
         <label>Maximum age (years)<input formControlName="max" type="number" min="0"></label>
         <label>Availability<select formControlName="availability"><option value="">All statuses</option>
-          @for(a of options;track a){<option>{{a}}</option>}
+          @for(a of options;track a){<option [value]="a">{{a}}</option>}
         </select></label>
         <label>Health information<select formControlName="health"><option value="">All profiles</option><option value="self">Has self-reported details</option></select></label>
       </div>

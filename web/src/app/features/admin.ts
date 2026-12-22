@@ -20,8 +20,8 @@ import {Report} from '../core/models';
           <span>{{r.details||'No details added.'}}</span>
           @if(r.resolution){<span>Resolved · {{r.resolution}}</span>}
           @else{
-            <label>Decision and reason<textarea #reason (input)="0" maxlength="500"></textarea></label>
-            <button class="btn" (click)="resolve(r.id,reason.value)" [disabled]="!reason.value.trim()">Resolve report</button>
+            <form class="stack" (submit)="$event.preventDefault();resolve(r.id,reason.value)"><label>Decision and reason<textarea #reason required maxlength="500"></textarea></label>
+            <button class="btn">Resolve report</button></form>
           }
         </article>
       }@empty{<div class="empty">No reports in this tab.</div>}
