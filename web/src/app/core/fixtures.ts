@@ -19,7 +19,7 @@ export function demo():State {
   ].map(([name,breed,sex,temperament,colour],i)=>({
     ...blankDog(owners[i]),id:'d'+i,name,breed,sex,temperament,colour,
     birth:(new Date().getFullYear()-[3,2,4,3,4,2,3,5,3][i])+'-01-01',
-    photos:['/dog-'+i+'.webp'],mature:true,accurate:true,status:'Published' as const,
+    health:i===0?"Sensitive to chicken. No medical documents shared.":i===1?"Seasonal itching reported. Please ask about our last vet visit.":"",photos:['/dog-'+i+'.webp'],mature:true,accurate:true,status:'Published' as const,
     availability:'Open to enquiries' as const, updated:Date.now()-i*60000
   }));
   return {owners,dogs,session:'',reports:[],connections:[

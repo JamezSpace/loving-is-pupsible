@@ -45,7 +45,7 @@ import {DogCard} from '../shared/card';
   </form>
   <div class="between"><h2>{{results().length}} {{results().length===1?'dog':'dogs'}} {{query().city?'in '+query().city:'across Nigeria'}}</h2><small>Recently updated first</small></div>
   <div class="cards">
-    @for(d of results().slice(0,count());track d.id){<dog-card [dog]="d"/>}
+    @for(d of results().slice(0,count());track d.id){<dog-card [dog]="d" [source]="query().source"/>}
     @empty{<div class="empty"><h3>No dogs match those filters</h3><p>Try another breed or include other locations.</p><button class="btn" (click)="clear()">Show all dogs</button></div>}
   </div>
   @if(count()<results().length){<button class="btn" style="margin:24px auto" (click)="count.set(count()+8)">Show more dogs</button>}

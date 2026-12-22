@@ -6,7 +6,7 @@ import {Icon} from './shared/icon';
 @Component({selector:'app-root',imports:[RouterOutlet,RouterLink,RouterLinkActive,Icon],template:`
 <a class="skip" href="#content">Skip to content</a>
 <header [class.home]="home()">
-  <div class="wrap bar">
+  <div class="wrap bar" (focusout)="closeIfOutside($event)">
     <a routerLink="/" class="brand"><img src="/paw.svg" alt="">Loving is Pupsible</a>
     <nav class="desktop">
       @if(s.user()?.consentAt){
@@ -47,6 +47,7 @@ import {Icon} from './shared/icon';
 @if(!online()){<div class="notice" role="status">Offline · Only local demo data is available.</div>}
 @if(s.error()){<div role="alert" class="notice error">{{s.error()}} <button (click)="s.error.set('')">Dismiss</button></div>}
 @if(!home()){<small class="demo">Demo · Fictional profiles and changes saved in this tab only</small>}
+@if(router.currentNavigation()){<progress aria-label="Loading page"></progress>}
 <main id="content" tabindex="-1"><router-outlet/></main>
 <footer [class.has-nav]="s.user()?.consentAt"><div class="wrap between">
   <a routerLink="/" class="brand"><img src="/paw.svg" alt="">Loving is Pupsible</a>
@@ -68,6 +69,9 @@ export class App {
       }
       if(e instanceof NavigationError)this.s.error.set('This page could not load. Check your connection and try again.');
     });
+  }
+  closeIfOutside(event:FocusEvent){
+    if(event.relatedTarget instanceof Node && !(event.currentTarget as HTMLElement).contains(event.relatedTarget))this.menu.set(false);
   }
   unread(){return this.s.activity().some(a=>!a.read)}
   logout(){if(this.s.change(s=>s.session=''))this.router.navigateByUrl('/auth/sign-in')}

@@ -60,7 +60,7 @@ h1{margin:12px 0 6px}.divider p{white-space:pre-wrap}
         }@else{
           <div class="panel stack">
             <label>Your dog<select #source (change)="selected.set(source.value)">
-              @for(item of sources();track item.id){<option [value]="item.id">{{item.name}} · {{item.breed}}</option>}
+              @for(item of sources();track item.id){<option [value]="item.id" [selected]="selected()===item.id">{{item.name}} · {{item.breed}}</option>}
             </select></label>
             @if(pair();as c){<a class="btn primary" [routerLink]="['/connections',c.id]">View {{c.status.toLowerCase()}} connection</a>}
             @else{
@@ -78,7 +78,7 @@ h1{margin:12px 0 6px}.divider p{white-space:pre-wrap}
 </section>`})
 export class Profile {
   s=inject(Store);router=inject(Router);id=inject(ActivatedRoute).snapshot.paramMap.get('id')!;
-  age=age;eligible=eligible;selected=signal('');photo=signal(0);intro=new FormControl('',{nonNullable:true});
+  age=age;eligible=eligible;selected=signal<string>(history.state?.source??"");photo=signal(0);intro=new FormControl('',{nonNullable:true});
   pending:Dog['status']='Draft';
   own=computed(()=>this.s.mine().some(d=>d.id===this.id));
   dog=computed(()=>{
@@ -86,7 +86,7 @@ export class Profile {
     return d && (this.own() || visible(this.s.state(),d,this.s.user())) ? d : undefined;
   });
   sources=computed(()=>this.s.mine().filter(d=>canPair(this.s.state(),d,this.dog()!)));
-  pair=computed(()=>activePair(this.s.threads(),this.selected()||this.sources()[0]?.id,this.id));
+  pair=computed(()=>activePair(this.s.threads(),this.sources().find(d=>d.id===this.selected())?.id??this.sources()[0]?.id,this.id));
   request(source:string,target:string){
     const id=this.s.request(source,target,this.intro.value.trim());
     if(id)this.router.navigate(['/connections',id]);

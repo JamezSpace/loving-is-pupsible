@@ -112,7 +112,7 @@ test('block, report and moderate a listing',async({page})=>{
 test('decline, withdraw and show history on a phone',async({page})=>{
   await page.setViewportSize({width:360,height:800});
   await login(page);
-  await page.getByText('Connections',{exact:true}).click();
+  await page.getByRole('link',{name:'Connections',exact:true}).click();
   await page.locator('a.item').first().click();
   await page.getByText('Decline',{exact:true}).click();
   await expect(page.getByText('Declined',{exact:true})).toBeVisible();
